@@ -1,0 +1,55 @@
+<div class="spread">
+  <div>
+    <h1 class="page-title">Compliance Workflow</h1>
+    <p class="page-sub">Triage and action AI-suggested compliance tasks across all regulatory changes.</p>
+  </div>
+  <div class="row">
+    <label style="margin:0;">Filter:</label>
+    <select [(ngModel)]="statusFilter" (change)="load()" style="width:auto;">
+      <option value="">All statuses</option>
+      <option value="new">New</option>
+      <option value="in_review">In review</option>
+      <option value="approved">Approved</option>
+      <option value="done">Done</option>
+      <option value="dismissed">Dismissed</option>
+    </select>
+  </div>
+</div>
+
+<div *ngIf="loading" class="spinner">Loading…</div>
+<div *ngIf="!loading && actions.length === 0" class="card muted">No action items.</div>
+
+<div class="card">
+  <table *ngIf="actions.length">
+    <thead>
+      <tr>
+        <th>Action</th><th>Entity</th><th>Type</th><th>Priority</th>
+        <th>Owner</th><th>Assignee</th><th>Status</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of actions">
+        <td>
+          <strong>{{ a.title }}</strong>
+          <div class="small muted">{{ a.description }}</div>
+          <a class="small" [routerLink]="['/regulations', a.regulation_id]">View regulation ↗</a>
+        </td>
+        <td class="small">{{ a.entity_name }}</td>
+        <td><span class="badge type">{{ a.action_type }}</span></td>
+        <td><span class="badge" [ngClass]="a.priority">{{ a.priority }}</span></td>
+        <td class="small">{{ a.owner_role }}</td>
+        <td><input [(ngModel)]="a.assignee" (blur)="save(a, { assignee: a.assignee })" placeholder="—" /></td>
+        <td>
+          <select [(ngModel)]="a.status" (change)="save(a, { status: a.status })" style="width:auto;">
+            <option value="new">New</option>
+            <option value="in_review">In review</option>
+            <option value="approved">Approved</option>
+            <option value="done">Done</option>
+            <option value="dismissed">Dismissed</option>
+          </select>
+        </td>
+        <td class="small muted">{{ savingId === a.id ? '…' : '' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

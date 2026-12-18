@@ -1,0 +1,149 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: regintel-api
+  namespace: crit-ninjas-official
+  labels:
+    app: regintel-api
+    team: crit-ninjas
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: regintel-api
+  template:
+    metadata:
+      labels:
+        app: regintel-api
+        team: crit-ninjas
+    spec:
+      serviceAccountName: default
+      containers:
+      - name: regintel-api
+        image: regintel-api:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: GOOGLE_APPLICATION_CREDENTIALS
+          value: /var/run/secrets/gcp/config.json
+        - name: PORT
+          value: "8080"
+        - name: TEAM_NAME
+          value: crit-ninjas
+        - name: PROJECT_ID
+          value: hack-team-crit-ninjas
+        - name: VERTEX_LOCATION
+          value: us-central1
+        - name: GEMINI_MODEL
+          value: gemini-2.5-flash
+        - name: EMBED_MODEL
+          value: text-embedding-005
+        - name: LOG_LEVEL
+          value: INFO
+        volumeMounts:
+        - name: gcp-wif-config
+          mountPath: /var/run/secrets/gcp
+          readOnly: true
+        - name: sa-token
+          mountPath: /var/run/secrets/openshift/serviceaccount
+          readOnly: true
+        resources:
+          requests:
+            cpu: 250m
+            memory: 512Mi
+          limits:
+            cpu: "1"
+            memory: 1Gi
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+      volumes:
+      - name: gcp-wif-config
+        secret:
+          secretName: gcp-wif-config
+          items:
+          - key: config.json
+            path: config.json
+      - name: sa-token
+        projected:
+          sources:
+          - serviceAccountToken:
+              audience: //iam.googleapis.com/projects/662541806905/locations/global/workloadIdentityPools/openshift/providers/openshift-cluster
+              expirationSeconds: 3600
+              path: token
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: regintel-api
+  namespace: crit-ninjas-official
+  labels:
+    app: regintel-api
+    team: crit-ninjas
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP
+    name: http
+  selector:
+    app: regintel-api
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: regintel-api
+  namespace: crit-ninjas-official
+  labels:
+    app: regintel-api
+    team: crit-ninjas
+spec:
+  to:
+    kind: Service
+    name: regintel-api
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+---
+# Scheduled pull of regulatory feeds (EUR-Lex, FCA) into the analyzer.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: regintel-pull
+  namespace: crit-ninjas-official
+  labels:
+    app: regintel-api
+    team: crit-ninjas
+spec:
+  schedule: "0 */6 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+          - name: regintel-pull
+            image: curlimages/curl:8.10.1
+            command:
+            - /bin/sh
+            - -c
+            - >-
+              curl -sS -X POST
+              http://regintel-api.crit-ninjas-official.svc.cluster.local:8080/api/ingest/pull
+              -H 'Content-Type: application/json'
+              -d '{"max_per_feed": 3}'

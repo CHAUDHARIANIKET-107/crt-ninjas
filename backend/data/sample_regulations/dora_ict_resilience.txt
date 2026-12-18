@@ -1,0 +1,53 @@
+DORA - Digital Operational Resilience Act (Regulation (EU) 2022/2554)
+Selected provisions on ICT risk management and third-party oversight
+
+Article 5 - ICT risk management framework
+Financial entities shall have in place a sound, comprehensive and well-documented
+ICT risk management framework as part of their overall risk management system. The
+framework shall enable them to address ICT risk quickly, efficiently and
+comprehensively and to ensure a high level of digital operational resilience. The
+management body of the financial entity shall define, approve, oversee and be
+accountable for the implementation of all arrangements related to the ICT risk
+management framework.
+
+Article 10 - Detection
+Financial entities shall have in place mechanisms to promptly detect anomalous
+activities, including ICT network performance issues and ICT-related incidents, and
+to identify potential material single points of failure. All detection mechanisms
+shall be regularly tested. Financial entities shall devote sufficient resources and
+capabilities to monitor user activity, the occurrence of ICT anomalies and
+ICT-related incidents, in particular cyber-attacks.
+
+Article 17 - ICT-related incident management process
+Financial entities shall define, establish and implement an ICT-related incident
+management process to detect, manage and notify ICT-related incidents. Financial
+entities shall record all ICT-related incidents and significant cyber threats.
+Financial entities shall establish appropriate procedures and processes to ensure a
+consistent and integrated monitoring, handling and follow-up of ICT-related
+incidents, to ensure that root causes are identified, documented and addressed in
+order to prevent the occurrence of such incidents.
+
+Article 19 - Reporting of major ICT-related incidents
+Financial entities shall report major ICT-related incidents to the relevant
+competent authority. Financial entities shall submit an initial notification, an
+intermediate report, and a final report to the competent authority within the time
+limits laid down by the regulatory technical standards. Where a major ICT-related
+incident has or may have an impact on the financial interests of clients, financial
+entities shall, without undue delay, inform their clients about the incident and the
+measures taken to mitigate its adverse effects.
+
+Article 28 - General principles for sound management of ICT third-party risk
+Financial entities shall manage ICT third-party risk as an integral component of ICT
+risk within their ICT risk management framework. Financial entities shall maintain
+and update a register of information in relation to all contractual arrangements on
+the use of ICT services provided by ICT third-party service providers. Financial
+entities shall assess whether the ICT third-party service provider supports a
+critical or important function before entering into a contractual arrangement.
+
+Article 30 - Key contractual provisions
+The contractual arrangements for the use of ICT services shall include, as a minimum,
+a clear and complete description of all functions and ICT services, the locations
+where such services are to be provided, provisions on availability, authenticity,
+integrity and confidentiality of data, and provisions ensuring access, recovery and
+return of data in the event of insolvency, resolution or discontinuation of the ICT
+third-party service provider.

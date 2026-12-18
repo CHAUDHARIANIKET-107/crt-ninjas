@@ -1,0 +1,17 @@
+{
+  "feeds": [
+    {
+      "name": "EUR-Lex - Latest Legislation",
+      "url": "https://eur-lex.europa.eu/EN/display-feed.rss?myRssId=e1Wry5Bdm9%2BvdzMFdBoU5f%2FRPHFHFOep8vHhfDDL6xf4Qcs%2Bt1eerbmb%2Bn7kTNc85G%2Ff7Kmb%2BSKgt8HGkQ%2F6DBqCg2m6cs1n0oPeH9%2FeqSj",
+      "jurisdiction": "EU",
+      "issuing_body": "European Union"
+    },
+    {
+      "name": "FCA - News & Publications",
+      "url": "https://www.fca.org.uk/news/rss.xml",
+      "jurisdiction": "UK",
+      "issuing_body": "Financial Conduct Authority"
+    }
+  ],
+  "html_sources": []
+}

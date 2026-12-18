@@ -1,0 +1,47 @@
+<h1 class="page-title">Ingest a Regulation</h1>
+<p class="page-sub">Upload a document (PDF / HTML / text) or paste the text. The analyzer segments the text, maps it to the bank catalogue and assesses impact.</p>
+
+<div class="grid cols-2">
+  <div class="card">
+    <h3>Upload a file</h3>
+    <div class="field">
+      <label>Title (optional)</label>
+      <input [(ngModel)]="fileTitle" placeholder="e.g. EBA Guidelines on…" />
+    </div>
+    <div class="row">
+      <div class="field" style="flex:1">
+        <label>Jurisdiction</label>
+        <input [(ngModel)]="fileJurisdiction" placeholder="EU / UK / US" />
+      </div>
+      <div class="field" style="flex:1">
+        <label>Issuing body</label>
+        <input [(ngModel)]="fileBody" placeholder="e.g. FCA" />
+      </div>
+    </div>
+    <div class="field">
+      <input type="file" (change)="onFile($event)" accept=".pdf,.txt,.html,.htm" />
+    </div>
+    <button (click)="upload()" [disabled]="!selectedFile || busy">
+      {{ busy ? 'Analyzing…' : 'Ingest & analyze' }}
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>Paste text</h3>
+    <div class="field">
+      <label>Title (optional)</label>
+      <input [(ngModel)]="textTitle" placeholder="Title" />
+    </div>
+    <div class="field">
+      <label>Regulation text</label>
+      <textarea [(ngModel)]="text" rows="10" placeholder="Paste the regulatory text here…"></textarea>
+    </div>
+    <button (click)="submitText()" [disabled]="!text.trim() || busy">
+      {{ busy ? 'Analyzing…' : 'Ingest & analyze' }}
+    </button>
+  </div>
+</div>
+
+<div class="card" *ngIf="message" [class.muted]="!error">
+  <span [style.color]="error ? '#fca5a5' : '#86efac'">{{ message }}</span>
+</div>

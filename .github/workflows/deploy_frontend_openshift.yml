@@ -1,0 +1,66 @@
+name: Deploy Frontend (regintel-frontend) to OpenShift
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/deploy_frontend_openshift.yml'
+  workflow_dispatch:
+
+env:
+  OPENSHIFT_SERVER: ${{ vars.OPENSHIFT_SERVER }}
+  OPENSHIFT_TOKEN: ${{ secrets.OPENSHIFT_TOKEN }}
+  OPENSHIFT_NAMESPACE: ${{ vars.OPENSHIFT_NAMESPACE }}
+  IMAGE_REGISTRY: ${{ vars.OPENSHIFT_REGISTRY }}
+  IMAGE_NAME: regintel-frontend
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Install OpenShift CLI
+      run: |
+        curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.17.0/openshift-client-linux.tar.gz
+        tar -xzf openshift-client-linux.tar.gz
+        sudo mv oc /usr/local/bin/
+        oc version --client
+
+    - name: Login to OpenShift
+      run: |
+        if [ -z "${{ env.OPENSHIFT_TOKEN }}" ]; then
+          echo "::error::OPENSHIFT_TOKEN secret is empty. Set a long-lived service-account token (see openshift/github-actions-token.yaml)."
+          exit 1
+        fi
+        if ! oc login --token=${{ env.OPENSHIFT_TOKEN }} --server=${{ env.OPENSHIFT_SERVER }}; then
+          echo "::error::oc login failed - the OPENSHIFT_TOKEN is invalid or expired. Regenerate it from the github-actions service account and update the GitHub secret."
+          exit 1
+        fi
+        oc project ${{ env.OPENSHIFT_NAMESPACE }}
+        echo "Authenticated as: $(oc whoami)"
+
+    - name: Build and push image
+      run: |
+        cd frontend
+        oc new-build --name=${{ env.IMAGE_NAME }} --binary --strategy=docker || true
+        oc start-build ${{ env.IMAGE_NAME }} --from-dir=. --follow
+        oc wait --for=condition=Complete --timeout=600s build -l buildconfig=${{ env.IMAGE_NAME }}
+
+    - name: Deploy application
+      run: |
+        cd frontend
+        oc apply -f deployment.yaml
+        oc set image deployment/${{ env.IMAGE_NAME }} ${{ env.IMAGE_NAME }}=image-registry.openshift-image-registry.svc:5000/${{ env.OPENSHIFT_NAMESPACE }}/${{ env.IMAGE_NAME }}:latest
+        oc rollout status deployment/${{ env.IMAGE_NAME }} --timeout=300s
+
+    - name: Get route URL
+      run: |
+        ROUTE_URL=$(oc get route ${{ env.IMAGE_NAME }} -o jsonpath='{.spec.host}')
+        echo "Frontend deployed to: https://${ROUTE_URL}"

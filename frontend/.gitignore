@@ -1,0 +1,14 @@
+# Dependencies
+/node_modules
+/node_modules_bak
+
+# Build output
+/dist
+/out-tsc
+/.angular
+/.angular_bak
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.venv

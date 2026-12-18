@@ -1,0 +1,158 @@
+{
+  "entities": [
+    {
+      "id": "kyc-onboarding",
+      "name": "KYC / Customer Onboarding",
+      "type": "process",
+      "domain": "Financial Crime",
+      "description": "Know Your Customer identity verification and due diligence performed when onboarding new retail and corporate customers, including document collection, identity checks and risk rating."
+    },
+    {
+      "id": "cdd-edd",
+      "name": "Customer Due Diligence & Enhanced Due Diligence",
+      "type": "process",
+      "domain": "Financial Crime",
+      "description": "Ongoing and enhanced due diligence procedures for higher-risk customers, PEPs and complex ownership structures, including source-of-funds and source-of-wealth checks."
+    },
+    {
+      "id": "transaction-monitoring",
+      "name": "Transaction Monitoring (AML)",
+      "type": "system",
+      "domain": "Financial Crime",
+      "description": "Automated system that screens customer transactions against rules and models to detect suspicious activity and money laundering, generating alerts for investigation."
+    },
+    {
+      "id": "sanctions-screening",
+      "name": "Sanctions & Watchlist Screening",
+      "type": "system",
+      "domain": "Financial Crime",
+      "description": "Real-time and batch screening of customers and payments against sanctions lists, PEP lists and adverse-media watchlists."
+    },
+    {
+      "id": "sar-reporting",
+      "name": "Suspicious Activity Reporting",
+      "type": "process",
+      "domain": "Financial Crime",
+      "description": "Process for investigating alerts and filing suspicious activity/transaction reports with financial intelligence units and regulators."
+    },
+    {
+      "id": "payments-processing",
+      "name": "Payments Processing",
+      "type": "system",
+      "domain": "Payments",
+      "description": "Core payments engine handling domestic and cross-border payments, SEPA/SWIFT messaging, and settlement, including payer/payee data handling."
+    },
+    {
+      "id": "open-banking-apis",
+      "name": "Open Banking / PSD2 APIs",
+      "type": "system",
+      "domain": "Payments",
+      "description": "APIs exposing account information and payment initiation to licensed third-party providers under strong customer authentication requirements."
+    },
+    {
+      "id": "credit-risk-model",
+      "name": "Credit Risk Rating & Scoring",
+      "type": "system",
+      "domain": "Risk",
+      "description": "Models and processes used to assess borrower creditworthiness, assign internal ratings and calculate expected credit losses and provisions."
+    },
+    {
+      "id": "capital-reporting",
+      "name": "Regulatory Capital & Liquidity Reporting",
+      "type": "process",
+      "domain": "Prudential",
+      "description": "Calculation and reporting of capital adequacy, RWA, leverage and liquidity ratios (e.g. Basel/CRR) to prudential regulators."
+    },
+    {
+      "id": "market-risk-trading",
+      "name": "Market Risk & Trading Book",
+      "type": "process",
+      "domain": "Markets",
+      "description": "Measurement and management of market risk in the trading book, including VaR, stressed VaR and fundamental review of the trading book (FRTB) calculations."
+    },
+    {
+      "id": "trade-surveillance",
+      "name": "Trade & Communications Surveillance",
+      "type": "system",
+      "domain": "Markets",
+      "description": "Surveillance of trading activity and employee communications to detect market abuse, insider dealing and manipulation."
+    },
+    {
+      "id": "best-execution",
+      "name": "Best Execution & MiFID Reporting",
+      "type": "process",
+      "domain": "Markets",
+      "description": "Controls ensuring client orders are executed on the most favourable terms, with associated transaction and best-execution reporting."
+    },
+    {
+      "id": "data-privacy",
+      "name": "Data Privacy & Protection",
+      "type": "process",
+      "domain": "Data",
+      "description": "Handling of personal data across the bank in line with privacy law (e.g. GDPR), including consent, data subject rights, retention and cross-border transfers."
+    },
+    {
+      "id": "data-governance",
+      "name": "Data Governance & BCBS 239",
+      "type": "process",
+      "domain": "Data",
+      "description": "Risk data aggregation and reporting capabilities, data lineage, quality controls and governance in line with BCBS 239 principles."
+    },
+    {
+      "id": "operational-resilience",
+      "name": "Operational Resilience & Business Continuity",
+      "type": "process",
+      "domain": "Operational",
+      "description": "Identification of important business services, impact tolerances, third-party dependency management and continuity planning under operational resilience rules."
+    },
+    {
+      "id": "ict-third-party-risk",
+      "name": "ICT & Third-Party Risk (DORA)",
+      "type": "process",
+      "domain": "Operational",
+      "description": "Management of ICT risk, incident reporting, resilience testing and oversight of critical third-party ICT providers under DORA."
+    },
+    {
+      "id": "consumer-lending",
+      "name": "Consumer Lending Products",
+      "type": "product",
+      "domain": "Retail",
+      "description": "Retail credit products including personal loans, credit cards and overdrafts, subject to affordability, disclosure and consumer-protection rules."
+    },
+    {
+      "id": "mortgages",
+      "name": "Mortgage Products",
+      "type": "product",
+      "domain": "Retail",
+      "description": "Residential and buy-to-let mortgage products, subject to responsible lending, affordability assessment and disclosure requirements."
+    },
+    {
+      "id": "retail-deposits",
+      "name": "Retail Deposit & Savings Products",
+      "type": "product",
+      "domain": "Retail",
+      "description": "Current accounts, savings and deposit products covered by deposit-guarantee schemes and consumer-duty fair-value requirements."
+    },
+    {
+      "id": "investment-products",
+      "name": "Investment & Wealth Products",
+      "type": "product",
+      "domain": "Wealth",
+      "description": "Investment funds, structured products and advisory/discretionary wealth services subject to suitability, appropriateness and disclosure rules."
+    },
+    {
+      "id": "esg-disclosures",
+      "name": "ESG & Sustainability Disclosures",
+      "type": "process",
+      "domain": "Sustainability",
+      "description": "Collection and reporting of ESG and sustainability data and product-level sustainability disclosures (e.g. SFDR) to regulators and clients."
+    },
+    {
+      "id": "customer-comms",
+      "name": "Customer Communications & Disclosures",
+      "type": "process",
+      "domain": "Conduct",
+      "description": "Production and review of customer-facing communications, terms, pricing and disclosures to ensure they are fair, clear and not misleading."
+    }
+  ]
+}

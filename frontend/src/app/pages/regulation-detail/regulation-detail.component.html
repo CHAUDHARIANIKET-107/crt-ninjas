@@ -1,0 +1,73 @@
+<a routerLink="/dashboard" class="small">← Back to dashboard</a>
+<div *ngIf="loading" class="spinner">Loading analysis…</div>
+
+<ng-container *ngIf="!loading && data">
+  <div class="spread" style="margin-top:0.5rem;">
+    <div>
+      <h1 class="page-title">{{ data.regulation.title }}</h1>
+      <div class="pill-row">
+        <span class="badge type" *ngIf="data.regulation.jurisdiction">{{ data.regulation.jurisdiction }}</span>
+        <span class="badge type" *ngIf="data.regulation.issuing_body">{{ data.regulation.issuing_body }}</span>
+        <span class="badge type" *ngIf="data.regulation.regulation_type">{{ data.regulation.regulation_type }}</span>
+        <span class="badge type" *ngIf="data.regulation.effective_date">Effective: {{ data.regulation.effective_date }}</span>
+      </div>
+    </div>
+    <span class="badge" [ngClass]="data.regulation.impact_summary?.overall_impact_level || 'None'">
+      {{ data.regulation.impact_summary?.overall_impact_level || 'None' }} impact
+    </span>
+  </div>
+
+  <div class="card">
+    <p class="muted">{{ data.regulation.summary }}</p>
+    <a *ngIf="data.regulation.url" [href]="data.regulation.url" target="_blank" class="small">Source ↗</a>
+  </div>
+
+  <h3>Impact map — affected bank entities</h3>
+  <div class="card muted" *ngIf="data.impact_edges.length === 0">No material impacts identified.</div>
+  <div class="grid cols-2">
+    <div class="card" *ngFor="let e of data.impact_edges">
+      <div class="spread">
+        <strong>{{ e.entity_name }}</strong>
+        <span class="badge" [ngClass]="e.impact_level">{{ e.impact_level }}</span>
+      </div>
+      <div class="pill-row">
+        <span class="badge type">{{ e.entity_type }}</span>
+        <span class="badge type">{{ e.change_type }}</span>
+        <span class="badge type" *ngIf="e.similarity">match {{ (e.similarity * 100) | number:'1.0-0' }}%</span>
+      </div>
+      <p class="small">{{ e.rationale }}</p>
+      <p class="small muted">Clause: {{ e.section_heading }}</p>
+      <div class="pill-row">
+        <span class="badge type" *ngFor="let a of e.affected_aspects">{{ a }}</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Suggested compliance actions</h3>
+  <div class="card muted" *ngIf="data.actions.length === 0">No actions suggested.</div>
+  <div class="card" *ngFor="let a of data.actions">
+    <div class="spread">
+      <strong>{{ a.title }}</strong>
+      <span class="badge" [ngClass]="a.priority">{{ a.priority }}</span>
+    </div>
+    <p class="small">{{ a.description }}</p>
+    <div class="row small muted">
+      <span class="badge type">{{ a.action_type }}</span>
+      <span>Owner: {{ a.owner_role }}</span>
+      <span>· {{ a.entity_name }}</span>
+      <span class="badge type">{{ a.status }}</span>
+    </div>
+  </div>
+
+  <h3>Analyzed clauses</h3>
+  <div class="card" *ngFor="let s of data.sections" [class.obligation]="s.is_obligation">
+    <div class="spread">
+      <strong>{{ s.heading }}</strong>
+      <span class="badge type" *ngIf="s.topic">{{ s.topic }}</span>
+    </div>
+    <p class="small muted">{{ s.text }}</p>
+    <p class="small" *ngIf="s.is_obligation && s.obligation_summary">
+      <strong>Obligation:</strong> {{ s.obligation_summary }}
+    </p>
+  </div>
+</ng-container>

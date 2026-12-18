@@ -1,0 +1,73 @@
+<div class="spread">
+  <div>
+    <h1 class="page-title">Regulatory Updates</h1>
+    <p class="page-sub">Ingested regulations and their assessed impact on bank processes, systems and products.</p>
+  </div>
+  <button (click)="pull()" [disabled]="pulling">
+    {{ pulling ? 'Pulling feeds…' : 'Pull latest (EUR-Lex / FCA)' }}
+  </button>
+</div>
+
+<div *ngIf="loading" class="spinner">Loading…</div>
+
+<div class="stats" *ngIf="!loading && regulations.length">
+  <div class="stat total">
+    <div class="stat-value">{{ total }}</div>
+    <div class="stat-label">Regulations tracked</div>
+  </div>
+  <div class="stat high">
+    <div class="stat-value">{{ highCount }}</div>
+    <div class="stat-label">High impact</div>
+  </div>
+  <div class="stat medium">
+    <div class="stat-value">{{ mediumCount }}</div>
+    <div class="stat-label">Medium impact</div>
+  </div>
+  <div class="stat low">
+    <div class="stat-value">{{ impactedEntities }}</div>
+    <div class="stat-label">Impacted entities</div>
+  </div>
+</div>
+
+<div *ngIf="!loading && regulations.length === 0" class="card muted">
+  No regulations yet. Use <a routerLink="/upload">Ingest</a> to upload a document or pull from feeds.
+</div>
+
+<div class="grid cols-2">
+  <div class="card clickable" *ngFor="let r of regulations" [routerLink]="['/regulations', r.id]">
+    <div class="spread">
+      <strong>{{ r.title || 'Untitled update' }}</strong>
+      <span class="badge" [ngClass]="r.impact_summary?.overall_impact_level || 'None'">
+        {{ r.impact_summary?.overall_impact_level || (r.status === 'analyzed' ? 'None' : (r.status || 'pending')) }}
+      </span>
+    </div>
+    <p class="small muted">{{ r.summary || 'Analysis pending…' }}</p>
+    <div class="pill-row">
+      <span class="badge type" *ngIf="r.jurisdiction">{{ r.jurisdiction }}</span>
+      <span class="badge type" *ngIf="r.issuing_body">{{ r.issuing_body }}</span>
+      <span class="badge type" *ngFor="let t of (r.topics || []).slice(0, 3)">{{ t }}</span>
+    </div>
+    <div class="row small muted" style="margin-top:0.5rem;" *ngIf="r.effective_date || r.created_at">
+      <span>📅 Published: {{ (r.effective_date || r.created_at) | date: 'mediumDate' }}</span>
+    </div>
+    <div class="match" *ngIf="r.impact_summary">
+      <div class="match-head">
+        <span class="small muted">Matched with bank data</span>
+        <span class="match-pct">{{ matchPercent(r) }}%</span>
+      </div>
+      <div class="match-bar">
+        <div
+          class="match-fill"
+          [ngClass]="r.impact_summary.overall_impact_level || 'None'"
+          [style.width.%]="matchPercent(r)"
+        ></div>
+      </div>
+    </div>
+    <div class="row small muted" style="margin-top:0.5rem;" *ngIf="r.impact_summary">
+      <span>Impacted entities: {{ r.impact_summary.impacted_entity_count }}</span>
+      <span>· High {{ r.impact_summary.high_count }}</span>
+      <span>· Med {{ r.impact_summary.medium_count }}</span>
+      <span>· Low {{ r.impact_summary.low_count }}</span>
+    </div>
+  </div>
+</div>
